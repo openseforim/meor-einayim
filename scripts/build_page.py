@@ -294,14 +294,15 @@ if __name__ == "__main__":
 
 
 # --- Open Seforim post-build: canonical and social tags, descriptions, lang, CSS/JS version stamps.
-# The tool lives in the org site clone (openseforim-site/tools/postbuild.py); skipped if that clone is missing.
+# The tool lives in the org site clone (openseforim-site/tools/postbuild.py); the build stops if it is missing or fails.
 def _os_postbuild():
     import subprocess
     from pathlib import Path as _P
     claude = _P(__file__).resolve().parents[2]
     tool = claude / "openseforim-site" / "tools" / "postbuild.py"
-    if tool.exists():
-        subprocess.run([sys.executable, str(tool), "meor-einayim", str(claude / "meor-einayim/docs")], check=False)
+    if not tool.exists():
+        sys.exit(f"Open Seforim postbuild not found: {tool} (clone openseforim-site beside this repo)")
+    subprocess.run([sys.executable, str(tool), "meor-einayim", str(claude / "meor-einayim/docs")], check=True)
 
 
 if __name__ == "__main__":

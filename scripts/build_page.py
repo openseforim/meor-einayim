@@ -27,7 +27,7 @@ THEME_JS = "<script>try{var t=localStorage.getItem('os-theme');if(t)document.doc
 
 
 def site_header(active: str = "") -> str:
-    links = [("index.html", "Chapters"), (REPO, "Code and data")]
+    links = [("index.html", "Chapters"), ("introduction.html", "Introduction"), (REPO, "Code and data")]
     nav = " ".join(f'<a href="{h}"{' aria-current="page"' if h == active else ''}>{t}</a>' for h, t in links)
     nav += ('<label class="theme">Theme <select id="theme" aria-label="Colour theme">'
             '<option value="">Auto</option><option value="light">Light</option><option value="paper">Paper</option>'
@@ -287,6 +287,46 @@ def write_index() -> None:
     t = re.sub(r'<body>\n(<header class="site">.*?</header>\n)?', lambda m: "<body>\n" + site_header("index.html") + "\n", t, count=1)
     t = re.sub(r'(<script src="app\.js[^"]*"></script>\n)?</body>', lambda m: f'<script src="app.js?v={stamp("app.js")}"></script>\n</body>', t, count=1)
     idx.write_text(t, encoding="utf-8")
+    introduction_page()
+
+
+def introduction_page() -> None:
+    """docs/introduction.html from INTRODUCTION.md (an introduction to the book for readers)."""
+    import markdown
+    md = (ROOT / "INTRODUCTION.md").read_text(encoding="utf-8")
+    title = re.match(r"# (.*)\n", md).group(1)
+    md = re.sub(r"^# .*\n", "", md, count=1)
+    body = markdown.markdown(md, extensions=["extra"])
+    title_html = re.sub(r"\*(.+?)\*", r"<i>\1</i>", html.escape(title, quote=False))
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction — Azariah de' Rossi, Me'or Einayim</title>
+<meta name="description" content="Azariah de' Rossi and his Me'or Einayim (Mantua, 1573–75): the author, the Ferrara earthquake, the parts of the book, his method, the ban and the later reception.">
+{FONTS}<link rel="stylesheet" href="style.css?v={stamp('style.css')}">
+{THEME_JS}
+<link rel="stylesheet" href="/assets/os.css">
+<script src="/assets/os.js" defer></script>
+</head>
+<body>
+{site_header("introduction.html")}
+<header class="chapter">
+<nav class="crumb" aria-label="Chapters"><span><a href="index.html">All chapters</a> · Introduction</span></nav>
+<p class="title-he" lang="he" dir="rtl">מאור עינים לר' עזריה מן האדומים</p>
+<h1>{title_html}</h1>
+</header>
+<article class="intro-text">
+{body}
+</article>
+<footer><p><a href="index.html">All chapters</a> · <a href="imrei-binah-01.html">Begin with chapter 1 →</a></p></footer>
+<script src="app.js?v={stamp('app.js')}"></script>
+</body>
+</html>
+"""
+    (ROOT / "docs" / "introduction.html").write_text(page, encoding="utf-8")
+    print("wrote docs/introduction.html")
 
 
 if __name__ == "__main__":

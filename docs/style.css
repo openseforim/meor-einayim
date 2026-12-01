@@ -108,3 +108,8 @@ a.pb { font: .72rem system-ui, sans-serif; color: var(--accent); text-decoration
 a.pb:hover { background: var(--hl); }
 /* the Hebrew title first, then the English, as in the Taḥkemoni and Immanuel readers */
 .title-he { font-family: "Noto Serif Hebrew", serif; font-size: 1.7rem; font-weight: 600; text-align: right; margin: .3em 0 0; line-height: 1.3; }
+
+/* introduction page */
+.intro-text { line-height: 1.65; padding-bottom: 32px; }
+.intro-text h2 { font-size: 1.25rem; margin: 28px 0 6px; }
+.intro-text li { margin: .45em 0; }

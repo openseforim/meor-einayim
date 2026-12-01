@@ -113,3 +113,7 @@ a.pb:hover { background: var(--hl); }
 .intro-text { line-height: 1.65; padding-bottom: 32px; }
 .intro-text h2 { font-size: 1.25rem; margin: 28px 0 6px; }
 .intro-text li { margin: .45em 0; }
+
+/* home page: the contents list is styled by the shared os.css (.os-toc) */
+header.intro { max-width: 760px; }
+.about-link { margin: 14px 0 18px; font-size: .95rem; }

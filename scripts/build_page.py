@@ -271,22 +271,53 @@ def stamp(name: str) -> str:
     return hashlib.sha1((ROOT / "docs" / name).read_bytes()).hexdigest()[:8]
 
 
+SECTIONS = [(1, 13, "Section 1 · chapters 1–13"), (14, 28, "Section 2 · chapters 14–28"),
+            (29, 44, "Section 3, Yemei Olam · chapters 29–44"), (45, 60, "Section 4 · chapters 45–60")]
+
+
 def write_index() -> None:
+    """docs/index.html: the head kept from the file (postbuild owns it), the body built here: title, link to the
+    introduction, the contents in the shared layout (openseforim-site/tools/toc.py), and the edition notes folded."""
+    sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
+    import toc
     chapters = json.loads((ROOT / "data" / "chapters.json").read_text(encoding="utf-8"))
-    rows = "\n".join(
-        f'<tr><td><a href="imrei-binah-{int(k):02d}.html"><i>Imrei Binah</i> {k}</a></td><td>{html.escape(v["title_en"])}</td></tr>'
-        for k, v in sorted(chapters.items(), key=lambda kv: int(kv[0])) if (ROOT / "docs" / f"imrei-binah-{int(k):02d}.html").exists())
+    sections = []
+    for lo, hi, label in SECTIONS:
+        items = []
+        for n in range(lo, hi + 1):
+            if str(n) not in chapters or not (ROOT / "docs" / f"imrei-binah-{n:02d}.html").exists():
+                continue
+            title = re.sub(r"^(The (first|second|third|fourth) section|Yemei Olam, the third section): ", "",
+                           chapters[str(n)]["title_en"])
+            items.append({"href": f"imrei-binah-{n:02d}.html", "n": n, "title": html.escape(title[0].upper() + title[1:])})
+        if items:
+            sections.append({"label": label, "items": items})
+    contents = toc.render([{"title": None, "sections": sections}])
+    edition = (ROOT / "data" / "index_edition.html").read_text(encoding="utf-8")
     idx = ROOT / "docs" / "index.html"
-    t = idx.read_text(encoding="utf-8")
-    t = re.sub(r"(<tr><th>Chapter</th>.*?</tr>\n).*?(</table>)", lambda m: m.group(1) + rows + "\n" + m.group(2), t, flags=re.S)
-    # shared head and site header
-    t = re.sub(r'<link rel="stylesheet" href="style\.css[^"]*">\n(<script>try.*?</script>\n)?',
-               lambda m: f'<link rel="stylesheet" href="style.css?v={stamp("style.css")}">\n{THEME_JS}\n', t, count=1)
-    if "fonts.googleapis.com" not in t:
-        t = t.replace('<link rel="stylesheet" href="style.css', FONTS + '<link rel="stylesheet" href="style.css', 1)
-    t = re.sub(r'<body>\n(<header class="site">.*?</header>\n)?', lambda m: "<body>\n" + site_header("index.html") + "\n", t, count=1)
-    t = re.sub(r'(<script src="app\.js[^"]*"></script>\n)?</body>', lambda m: f'<script src="app.js?v={stamp("app.js")}"></script>\n</body>', t, count=1)
-    idx.write_text(t, encoding="utf-8")
+    head = idx.read_text(encoding="utf-8").split("<body>", 1)[0]
+    head = re.sub(r'<link rel="stylesheet" href="style\.css[^"]*">\n(<script>try.*?</script>\n)?',
+                  lambda m: f'<link rel="stylesheet" href="style.css?v={stamp("style.css")}">\n{THEME_JS}\n', head, count=1)
+    if "fonts.googleapis.com" not in head:
+        head = head.replace('<link rel="stylesheet" href="style.css', FONTS + '<link rel="stylesheet" href="style.css', 1)
+    body = f"""<body>
+{site_header("index.html")}
+<header class="intro">
+<h1>Azariah de' Rossi, <i>Me'or Einayim</i></h1>
+<p class="sub"><i>Imrei Binah</i>, in Hebrew with an English translation · <span lang="he" dir="rtl">מאור עינים</span></p>
+</header>
+<article>
+<p class="about-link"><a href="introduction.html">About the book →</a></p>
+{contents}
+
+<details class="os-edition"><summary>About this edition: the sources, the method, other translations</summary>
+{edition}</details>
+</article>
+<script src="app.js?v={stamp('app.js')}"></script>
+</body>
+</html>
+"""
+    idx.write_text(head + body, encoding="utf-8")
     introduction_page()
 
 

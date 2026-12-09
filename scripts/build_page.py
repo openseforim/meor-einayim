@@ -307,7 +307,7 @@ def write_index() -> None:
 <p class="sub"><i>Imrei Binah</i>, in Hebrew with an English translation · <span lang="he" dir="rtl">מאור עינים</span></p>
 </header>
 <article>
-<p class="about-link"><a href="introduction.html">About the book →</a></p>
+<p class="about-link"><a href="introduction.html">Introduction →</a></p>
 {contents}
 
 <details class="os-edition"><summary>About this edition: the sources, the method, other translations</summary>

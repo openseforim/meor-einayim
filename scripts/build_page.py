@@ -277,9 +277,8 @@ SECTIONS = [(1, 13, "Section 1 · chapters 1–13"), (14, 28, "Section 2 · chap
 
 def write_index() -> None:
     """docs/index.html: the head kept from the file (postbuild owns it), the body built here: title, link to the
-    introduction, the contents in the shared layout (openseforim-site/tools/toc.py), and the edition notes folded."""
-    sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
-    import toc
+    introduction, the contents in the shared layout (the build kit, oskit.toc), and the edition notes folded."""
+    from oskit import toc  # the shared build kit (openseforim/kit, module oskit.toc)
     chapters = json.loads((ROOT / "data" / "chapters.json").read_text(encoding="utf-8"))
     sections = []
     for lo, hi, label in SECTIONS:
@@ -365,15 +364,12 @@ if __name__ == "__main__":
 
 
 # --- Open Seforim post-build: canonical and social tags, descriptions, lang, CSS/JS version stamps.
-# The tool lives in the org site clone (openseforim-site/tools/postbuild.py); the build stops if it is missing or fails.
+# The tool is in the build kit (oskit.postbuild, repo openseforim/kit); the build stops if it fails.
 def _os_postbuild():
     import subprocess
     from pathlib import Path as _P
     claude = _P(__file__).resolve().parents[2]
-    tool = claude / "openseforim-site" / "tools" / "postbuild.py"
-    if not tool.exists():
-        sys.exit(f"Open Seforim postbuild not found: {tool} (clone openseforim-site beside this repo)")
-    subprocess.run([sys.executable, str(tool), "meor-einayim", str(claude / "meor-einayim/docs")], check=True)
+    subprocess.run([sys.executable, "-m", "oskit.postbuild", "meor-einayim", str(claude / "meor-einayim/docs")], check=True)
 
 
 if __name__ == "__main__":

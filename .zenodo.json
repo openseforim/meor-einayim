@@ -2,7 +2,7 @@
   "title": "Azariah de' Rossi, Me'or Einayim: reading edition with English translation",
   "upload_type": "publication",
   "publication_type": "book",
-  "description": "<p>Imrei Binah, the third part, in 60 chapters: the Hebrew text checked against the Vilna scan, with an English translation.</p><p>OCR checked against the scan; English translation made with AI models.</p><p>Read online: <a href=\"https://openseforim.org/meor-einayim/\">https://openseforim.org/meor-einayim/</a></p>",
+  "description": "<p>Imrei Binah, the third part, in 60 chapters: the Hebrew text checked against the Vilna scan, with an English translation.</p><p>OCR checked against the scan; English translation made with AI models.</p><p>Language: Hebrew text with an English translation (ISO 639-3: heb, eng).</p><p>Read online: <a href=\"https://openseforim.org/meor-einayim/\">https://openseforim.org/meor-einayim/</a></p>",
   "creators": [
     {
       "name": "Brand, Ezra"
@@ -15,7 +15,13 @@
     "Hebrew",
     "digital humanities",
     "translation",
-    "digital edition"
+    "digital edition",
+    "Azariah de' Rossi",
+    "Imrei Binah",
+    "Jewish historiography",
+    "chronology",
+    "Renaissance",
+    "Italian Jewry"
   ],
   "language": "eng",
   "related_identifiers": [

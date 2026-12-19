@@ -9,10 +9,19 @@ abstract: "Imrei Binah, the third part, in 60 chapters: the Hebrew text checked 
 license: CC-BY-SA-4.0
 url: "https://openseforim.org/meor-einayim/"
 repository-code: "https://github.com/openseforim/meor-einayim"
+languages:
+  - eng
+  - heb
 keywords:
   - "Judaica"
   - "Hebrew"
   - "digital humanities"
   - "translation"
   - "digital edition"
+  - "Azariah de' Rossi"
+  - "Imrei Binah"
+  - "Jewish historiography"
+  - "chronology"
+  - "Renaissance"
+  - "Italian Jewry"
 doi: "10.5281/zenodo.24458139"
